@@ -167,6 +167,7 @@ function Skills() {
 function ProjectCard({ project, index }) {
   const [galleryOpen, setGalleryOpen] = useState(false)
   const [galleryIndex, setGalleryIndex] = useState(0)
+  const [detailsOpen, setDetailsOpen] = useState(false)
 
   function openGallery(index = 0) {
     setGalleryIndex(index)
@@ -242,6 +243,9 @@ function ProjectCard({ project, index }) {
             </ul>
           )}
           <div className="project-links">
+            <button className="text-link project-details-button" type="button" onClick={() => setDetailsOpen(true)}>
+              View Details <Icon name="arrow-up-right" />
+            </button>
             {project.gallery && (
               <button className="text-link project-gallery-button" type="button" onClick={() => openGallery(0)}>
                 View Screens <Icon name="arrow-up-right" />
@@ -251,7 +255,7 @@ function ProjectCard({ project, index }) {
               <a className="text-link" href={project.repository} target="_blank" rel="noreferrer">
                 View repository <Icon name="arrow-up-right" />
               </a>
-            ) : <span className="project-link-pending">Repository link coming soon</span>}
+            ) : null}
             {project.demo && (
               <a className="text-link" href={project.demo} target="_blank" rel="noreferrer">
                 Live demo <Icon name="arrow-up-right" />
@@ -268,7 +272,132 @@ function ProjectCard({ project, index }) {
           onClose={() => setGalleryOpen(false)}
         />
       )}
+      {detailsOpen && (
+        <ProjectDetailsDialog
+          project={project}
+          onClose={() => setDetailsOpen(false)}
+          onViewScreens={() => {
+            setDetailsOpen(false)
+            setGalleryIndex(0)
+            setGalleryOpen(true)
+          }}
+        />
+      )}
     </>
+  )
+}
+
+function ProjectDetailsDialog({ project, onClose, onViewScreens }) {
+  const dialogRef = useRef(null)
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    const bodyOverflow = document.body.style.overflow
+    const documentOverflow = document.documentElement.style.overflow
+
+    if (dialog && !dialog.open) {
+      dialog.showModal()
+    }
+
+    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+
+    return () => {
+      document.body.style.overflow = bodyOverflow
+      document.documentElement.style.overflow = documentOverflow
+    }
+  }, [])
+
+  function closeOnBackdrop(event) {
+    if (event.target === dialogRef.current) {
+      dialogRef.current.close()
+    }
+  }
+
+  return (
+    <dialog
+      className="project-details-dialog"
+      ref={dialogRef}
+      aria-labelledby="project-details-title"
+      onClose={onClose}
+      onCancel={(event) => {
+        event.preventDefault()
+        dialogRef.current.close()
+      }}
+      onClick={closeOnBackdrop}
+    >
+      <div className="project-details-panel">
+        <header className="project-details-header">
+          <div>
+            <span className="eyebrow">Project details</span>
+            <h2 id="project-details-title">{project.title}</h2>
+          </div>
+          <button
+            className="project-details-close"
+            type="button"
+            aria-label="Close project details"
+            onClick={() => dialogRef.current.close()}
+          >
+            <Icon name="close" />
+          </button>
+        </header>
+        <div className="project-details-content">
+          <section>
+            <h3>Project overview</h3>
+            <p>{project.overview || project.description}</p>
+          </section>
+          {project.objectives && (
+            <section>
+              <h3>Main objectives</h3>
+              <ul>
+                {project.objectives.map((objective) => <li key={objective}>{objective}</li>)}
+              </ul>
+            </section>
+          )}
+          {project.contributions && (
+            <section>
+              <h3>My development contributions</h3>
+              <p>{project.contributions}</p>
+            </section>
+          )}
+          <section>
+            <h3>Key features</h3>
+            <ul>
+              {project.features.map((feature) => (
+                <li key={typeof feature === 'string' ? feature : feature.title}>
+                  {typeof feature === 'string' ? feature : `${feature.title} — ${feature.description}`}
+                </li>
+              ))}
+            </ul>
+          </section>
+          {project.technologies.length > 0 && (
+            <section>
+              <h3>Technologies used</h3>
+              <ul className="project-tags">
+                {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+              </ul>
+            </section>
+          )}
+        </div>
+        <footer className="project-details-footer">
+          {project.gallery && (
+            <button className="button button-quiet" type="button" onClick={onViewScreens}>
+              View Screens <Icon name="arrow-up-right" />
+            </button>
+          )}
+          {project.repository && (
+            <a className="button button-primary" href={project.repository} target="_blank" rel="noreferrer">
+              GitHub Repository <Icon name="arrow-up-right" />
+            </a>
+          )}
+          {project.demo && (
+            <a className="button button-primary" href={project.demo} target="_blank" rel="noreferrer">
+              Live Demo <Icon name="arrow-up-right" />
+            </a>
+          )}
+        </footer>
+      </div>
+    </dialog>
   )
 }
 

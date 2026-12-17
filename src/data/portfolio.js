@@ -109,6 +109,15 @@ export const projects = [
   {
     title: 'Dispensing Room Equipment Management System',
     subtitle: 'Dispensing Room Portal – Portable Asset Request and Availability Manager',
+    overview:
+      'A web-based equipment management system that organizes dispensing room operations, including equipment requests, releases, returns, inventory, replacements, and budget monitoring.',
+    objectives: [
+      'Centralize equipment borrowing and availability records.',
+      'Support accurate return, replacement, and inventory monitoring.',
+      'Present budget forecasting and database maintenance information in one system.',
+    ],
+    contributions:
+      'Contributed to the system’s equipment management workflows and interface presentation, with a focus on inventory, return, replacement, request, and budget-related features.',
     description:
       'A web-based equipment management system designed to streamline equipment borrowing, releasing, returning, inventory monitoring, and budget forecasting for a dispensing room.',
     category: 'Academic Project',
@@ -130,6 +139,15 @@ export const projects = [
   },
   {
     title: 'Param Equipment Borrowing System',
+    overview:
+      'A mobile application for equipment borrowing workflows, giving users a focused interface for requests, released equipment, return monitoring, replacements, history, and account settings.',
+    objectives: [
+      'Make equipment borrowing requests easy to access and submit.',
+      'Help users monitor released equipment and return schedules.',
+      'Provide a clear view of replacement requests and previous borrowing history.',
+    ],
+    contributions:
+      'Contributed to the mobile application interface and equipment-management features, including request submission, release and return monitoring, replacement records, borrowing history, and account settings.',
     description:
       'A mobile application designed to help users access and manage equipment borrowing requests, view released equipment, monitor return schedules, manage replacement records, and access their account settings.',
     category: 'Mobile Application',

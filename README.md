@@ -1,51 +1,91 @@
-# React + Vite
+# Yves Torres — Web Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of Yves Torres, a Bachelor of Science in Computer Science student at City College of Angeles with a strong interest in web development and software development.
 
-Currently, two official plugins are available:
+**Live website:** [https://yvest1611.github.io](https://yvest1611.github.io)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Technologies used
 
-## React Compiler
+- React
+- Vite
+- JavaScript
+- HTML
+- CSS
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Portfolio features
 
-## Expanding the ESLint configuration
+- Professional hero and About Me sections
+- Organized web development, database, additional knowledge, and tools sections
+- Responsive desktop and mobile navigation
+- Featured project cards and screenshot galleries
+- Detailed project information dialogs
+- Education and resume sections
+- Email and GitHub contact links
+- GitHub Pages-compatible asset and resume paths
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Featured projects
 
-## Run locally
+### Dispensing Room Equipment Management System
 
-Requires Node.js and npm.
+A web-based equipment management system covering equipment borrowing, releasing, returns, inventory, replacement monitoring, budget forecasting, and database backup and restore.
+
+### Param Equipment Borrowing System
+
+A mobile equipment borrowing application built with React Native and Expo. It includes equipment requests, released equipment monitoring, return schedules, replacement records, borrowing history, and account settings.
+
+## Installation
+
+Requirements:
+
+- Node.js 22 or later
+- npm
 
 ```sh
 npm ci
+```
+
+## Development
+
+Start the local development server:
+
+```sh
 npm run dev
 ```
 
-Create and verify the production site locally:
+## Production build
+
+Create an optimized production build:
 
 ```sh
 npm run build
+```
+
+Preview the production build locally:
+
+```sh
 npm run preview
 ```
 
-## Update portfolio content
+## Linting
 
-- Edit `src/data/portfolio.js` to update the project descriptions, technologies, repository URLs, demo URLs, skills, or contact links.
-- Project `repository`, `demo`, and `technologies` values are intentionally empty until the actual details are available.
-- Add the email address or GitHub profile URL to `profileLinks` in `src/data/portfolio.js` to update those contact links.
-- The GitHub profile link is based on this repository's configured owner.
+```sh
+npm run lint
+```
 
-## Deploy to GitHub Pages
+## GitHub Pages deployment
 
-Vite is configured with the `/` base path for `https://yvest1611.github.io/`. The GitHub Actions workflow at `.github/workflows/deploy.yml` builds and deploys the site automatically when changes are pushed to `main`.
+This repository uses GitHub Actions to build and deploy the `dist` directory.
 
-1. In the repository settings, open **Pages** and set the build and deployment source to **GitHub Actions**.
-2. Push committed changes to `main`, or start the **Deploy portfolio to GitHub Pages** workflow manually from the **Actions** tab:
+1. Open the repository settings and select **Pages**.
+2. Set the build and deployment source to **GitHub Actions**.
+3. Push changes to the `main` branch, or run **Deploy portfolio to GitHub Pages** manually from the Actions tab.
 
-   ```sh
-   git push origin main
-   ```
-3. Once the workflow succeeds, the site is available at [https://yvest1611.github.io/](https://yvest1611.github.io/).
+The configured workflow is located at `.github/workflows/deploy.yml`.
+
+## Updating portfolio content
+
+Edit `src/data/portfolio.js` to update skills, projects, project technologies, repository URLs, and demo URLs.
+
+Repository and live demo buttons remain hidden until real URLs are provided.
+
+Replace `public/Yves-Torres-Resume.pdf` with your own resume PDF.
