@@ -444,7 +444,12 @@ function Resume() {
           <h2>Interested in my experience and skills?</h2>
           <p>Download a PDF copy of my resume for a detailed overview of my education and technical background.</p>
         </div>
-        <a className="button button-primary" href={resumePath} download>
+        <a
+          className="button button-primary"
+          href={resumePath}
+          download="Yves-Torres-Resume.pdf"
+          aria-label="Download Yves Torres resume PDF"
+        >
           Download Resume <Icon name="arrow-down" />
         </a>
       </div>
