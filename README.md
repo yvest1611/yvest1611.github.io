@@ -105,10 +105,6 @@ For a local preview:
 npm run dev
 ```
 
-For GitHub Pages, add the same three values as repository variables under **Settings > Secrets and variables > Actions > Variables**:
-
-- `VITE_EMAILJS_SERVICE_ID`
-- `VITE_EMAILJS_TEMPLATE_ID`
-- `VITE_EMAILJS_PUBLIC_KEY`
+For GitHub Pages, the public EmailJS values are supplied as build environment variables in `.github/workflows/deploy.yml`. They are browser configuration values and are not private secrets.
 
 The public key is designed for browser use. Do not place a private EmailJS API secret or account credential in `VITE_` variables or source files.
