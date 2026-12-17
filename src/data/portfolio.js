@@ -1,0 +1,158 @@
+import approvedRequestsScreenshot from '../assets/projects/dispensing-room/ApprovedReq.png'
+import backupRestoreScreenshot from '../assets/projects/dispensing-room/BackupRestore.png'
+import dashboardScreenshot from '../assets/projects/dispensing-room/Dashboard.png'
+import budgetForecastScreenshot from '../assets/projects/dispensing-room/ForecastBudget.png'
+import borrowFormScreenshot from '../assets/projects/param-equipment/BorrowForm.jpg'
+import settingsScreenshot from '../assets/projects/param-equipment/Settings.jpg'
+import replaceScreenshot from '../assets/projects/param-equipment/Replace.jpg'
+import returnScreenshot from '../assets/projects/param-equipment/Return.jpg'
+import historyScreenshot from '../assets/projects/param-equipment/History.jpg'
+
+export const profileLinks = {
+  github: 'https://github.com/yvest1611',
+  linkedin: '',
+  email: 'yvest1611@gmail.com',
+}
+
+export const socialLinks = [
+  { label: 'GitHub profile', href: profileLinks.github, icon: 'github' },
+  { label: 'Email Yves', href: `mailto:${profileLinks.email}`, icon: 'mail' },
+]
+
+export const skillGroups = [
+  {
+    title: 'Programming',
+    icon: 'code',
+    skills: ['JavaScript', 'PHP', 'HTML', 'CSS'],
+  },
+  {
+    title: 'Frameworks & tools',
+    icon: 'layers',
+    skills: ['React.js', 'Laravel', 'Vite', 'Git', 'GitHub', 'Visual Studio Code'],
+  },
+  {
+    title: 'Database',
+    icon: 'database',
+    skills: ['MySQL', 'PostgreSQL'],
+  },
+  {
+    title: 'Other skills',
+    icon: 'wrench',
+    skills: ['Computer Hardware', 'Troubleshooting', 'Software Development'],
+  },
+]
+
+const dispensingRoomGallery = [
+  {
+    title: 'Dashboard',
+    src: dashboardScreenshot,
+    alt: 'Dashboard screenshot of the Dispensing Room Portal',
+  },
+  {
+    title: 'Approved Requests',
+    src: approvedRequestsScreenshot,
+    alt: 'Approved equipment requests screenshot',
+  },
+  {
+    title: 'Backup and Restore',
+    src: backupRestoreScreenshot,
+    alt: 'Database backup and restore screenshot',
+  },
+  {
+    title: 'Budget Forecast',
+    src: budgetForecastScreenshot,
+    alt: 'Equipment budget forecast screenshot',
+  },
+]
+
+const paramEquipmentGallery = [
+  {
+    title: 'Borrow Form',
+    src: borrowFormScreenshot,
+    alt: 'Equipment request form for schedules, instructors, subjects, and equipment',
+  },
+  {
+    title: 'Settings',
+    src: settingsScreenshot,
+    alt: 'Account settings with notification and security options',
+  },
+  {
+    title: 'Replacement',
+    src: replaceScreenshot,
+    alt: 'Equipment replacement monitoring and replacement requests',
+  },
+  {
+    title: 'Return Monitoring',
+    src: returnScreenshot,
+    alt: 'Released equipment and return monitoring',
+  },
+  {
+    title: 'History',
+    src: historyScreenshot,
+    alt: 'Previous equipment borrowing transactions and request records',
+  },
+]
+
+export const projects = [
+  {
+    title: 'Dispensing Room Equipment Management System',
+    subtitle: 'Dispensing Room Portal – Portable Asset Request and Availability Manager',
+    description:
+      'A web-based equipment management system designed to streamline equipment borrowing, releasing, returning, inventory monitoring, and budget forecasting for a dispensing room.',
+    category: 'Academic Project',
+    features: [
+      'Equipment Borrowing and Release Management',
+      'Equipment Return Monitoring',
+      'Inventory and Stock Monitoring',
+      'Equipment Replacement Management',
+      'Budget Forecasting',
+      'Database Backup and Restore',
+      'Transaction History and Audit Logs',
+    ],
+    thumbnail: dashboardScreenshot,
+    gallery: dispensingRoomGallery,
+    technologies: [],
+    repository: '',
+    demo: '',
+    previewLabel: 'DISPENSING ROOM PORTAL',
+  },
+  {
+    title: 'Param Equipment Borrowing System',
+    description:
+      'A mobile application designed to help users access and manage equipment borrowing requests, view released equipment, monitor return schedules, manage replacement records, and access their account settings.',
+    category: 'Mobile Application',
+    features: [
+      {
+        title: 'Equipment Borrowing Request',
+        description: 'Submit equipment borrowing requests through the mobile application.',
+        icon: 'clipboard',
+      },
+      {
+        title: 'Equipment Return Monitoring',
+        description: 'View released equipment and monitor return schedules.',
+        icon: 'return',
+      },
+      {
+        title: 'Replacement Requests',
+        description: 'Manage equipment replacement requests.',
+        icon: 'wrench',
+      },
+      {
+        title: 'Borrowing History',
+        description: 'View previous borrowing transactions and request records.',
+        icon: 'history',
+      },
+      {
+        title: 'Account Settings',
+        description: 'Manage account information, notifications, and security settings.',
+        icon: 'settings',
+      },
+    ],
+    thumbnail: borrowFormScreenshot,
+    gallery: paramEquipmentGallery,
+    technologies: ['React Native', 'Expo'],
+    repository: '',
+    demo: '',
+    previewLabel: 'PARAM EQUIPMENT BORROWING',
+  },
+]
