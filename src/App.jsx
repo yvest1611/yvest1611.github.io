@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { profileLinks, projects, skillGroups, socialLinks } from './data/portfolio.js'
 import Icon from './components/Icon.jsx'
 import SiteHeader from './components/SiteHeader.jsx'
+import ContactForm from './components/ContactForm.jsx'
 import profileImage from './assets/profile.jfif'
 import './App.css'
 
@@ -594,27 +595,28 @@ function Contact() {
           <span className="eyebrow">Have something in mind?</span>
           <h2>Let&apos;s make<br /><span>something useful.</span></h2>
           <p>I&apos;m always glad to connect, learn about a new idea, or talk about building better software.</p>
+          <div className="contact-cards">
+            <a className="contact-card" href={profileLinks.github} target="_blank" rel="noreferrer">
+              <span className="contact-card-icon"><Icon name="github" /></span>
+              <span className="contact-card-text">
+                <span>THE BEST WAY TO FIND ME</span>
+                <strong>Say hello on GitHub</strong>
+                <span>{profileLinks.github.replace('https://', '')}</span>
+              </span>
+              <span className="contact-arrow"><Icon name="arrow-up-right" /></span>
+            </a>
+            <a className="contact-card" href={`mailto:${profileLinks.email}`}>
+              <span className="contact-card-icon"><Icon name="mail" /></span>
+              <span className="contact-card-text">
+                <span>EMAIL ME DIRECTLY</span>
+                <strong>Send me an email</strong>
+                <span>{profileLinks.email}</span>
+              </span>
+              <span className="contact-arrow"><Icon name="arrow-up-right" /></span>
+            </a>
+          </div>
         </div>
-        <div className="contact-cards">
-          <a className="contact-card" href={profileLinks.github} target="_blank" rel="noreferrer">
-            <span className="contact-card-icon"><Icon name="github" /></span>
-            <span className="contact-card-text">
-              <span>THE BEST WAY TO FIND ME</span>
-              <strong>Say hello on GitHub</strong>
-              <span>{profileLinks.github.replace('https://', '')}</span>
-            </span>
-            <span className="contact-arrow"><Icon name="arrow-up-right" /></span>
-          </a>
-          <a className="contact-card" href={`mailto:${profileLinks.email}`}>
-            <span className="contact-card-icon"><Icon name="mail" /></span>
-            <span className="contact-card-text">
-              <span>EMAIL ME DIRECTLY</span>
-              <strong>Send me an email</strong>
-              <span>{profileLinks.email}</span>
-            </span>
-            <span className="contact-arrow"><Icon name="arrow-up-right" /></span>
-          </a>
-        </div>
+        <ContactForm />
       </div>
     </section>
   )
@@ -633,6 +635,36 @@ function Footer() {
 }
 
 function App() {
+  useEffect(() => {
+    const targets = document.querySelectorAll(
+      '#about, #skills, #projects, #education, #contact',
+    )
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      targets.forEach((target) => target.classList.add('reveal-visible'))
+      return undefined
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('reveal-visible')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -8%' },
+    )
+
+    targets.forEach((target) => {
+      target.classList.add('reveal')
+      observer.observe(target)
+    })
+
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>

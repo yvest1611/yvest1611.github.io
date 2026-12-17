@@ -21,6 +21,7 @@ Personal portfolio of Yves Torres, a Bachelor of Science in Computer Science stu
 - Detailed project information dialogs
 - Education and resume sections
 - Email and GitHub contact links
+- Functional EmailJS contact form with validation and spam throttling
 - GitHub Pages-compatible asset and resume paths
 
 ## Featured projects
@@ -89,3 +90,25 @@ Edit `src/data/portfolio.js` to update skills, projects, project technologies, r
 Repository and live demo buttons remain hidden until real URLs are provided.
 
 Replace `public/Yves-Torres-Resume.pdf` with your own resume PDF.
+
+## Configure the contact form
+
+The contact form uses the official EmailJS browser SDK. It will not claim to send messages until the EmailJS credentials are configured.
+
+1. Create a free EmailJS account and add an email service.
+2. Create an email template containing these variables: `{{from_name}}`, `{{from_email}}`, `{{subject}}`, and `{{message}}`.
+3. Copy `.env.example` to `.env.local` and add the service ID, template ID, and public key.
+
+For a local preview:
+
+```sh
+npm run dev
+```
+
+For GitHub Pages, add the same three values as repository variables under **Settings > Secrets and variables > Actions > Variables**:
+
+- `VITE_EMAILJS_SERVICE_ID`
+- `VITE_EMAILJS_TEMPLATE_ID`
+- `VITE_EMAILJS_PUBLIC_KEY`
+
+The public key is designed for browser use. Do not place a private EmailJS API secret or account credential in `VITE_` variables or source files.
