@@ -35,7 +35,7 @@ npm run preview
 
 - Edit `src/data/portfolio.js` to update the project descriptions, technologies, repository URLs, demo URLs, skills, or contact links.
 - Project `repository`, `demo`, and `technologies` values are intentionally empty until the actual details are available.
-- Add an email address or LinkedIn profile URL to `profileLinks` in `src/data/portfolio.js` to show those contact links. They are omitted until supplied.
+- Add the email address or GitHub profile URL to `profileLinks` in `src/data/portfolio.js` to update those contact links.
 - The GitHub profile link is based on this repository's configured owner.
 
 ## Deploy to GitHub Pages

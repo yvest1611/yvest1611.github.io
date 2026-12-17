@@ -6,6 +6,7 @@ const links = [
   { href: '#skills', label: 'Skills' },
   { href: '#projects', label: 'Projects' },
   { href: '#education', label: 'Education' },
+  { href: '#resume', label: 'Resume' },
 ]
 
 function SiteHeader() {

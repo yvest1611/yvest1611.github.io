@@ -5,8 +5,14 @@ import SiteHeader from './components/SiteHeader.jsx'
 import profileImage from './assets/profile.jfif'
 import './App.css'
 
-const introduction =
-  'I am a BS Computer Science student at City College of Angeles with an interest in software development, web technologies, databases, and computer hardware. I enjoy learning new technologies and developing practical solutions through programming.'
+const introduction = [
+  'I am a Bachelor of Science in Computer Science student at City College of Angeles with a strong interest in web development and software development. I have experience working with technologies such as PHP, Laravel, JavaScript, and React. I am also familiar with database management using MySQL and PostgreSQL.',
+  'Aside from web development, I have basic knowledge of Microsoft Excel, Power BI, and Python, particularly in data cleaning, data organization, and basic data visualization.',
+  'I am eager to expand my technical knowledge, learn new technologies, and gain practical experience in a professional working environment.',
+]
+
+const heroIntroduction =
+  "Hi, I'm Yves Torres, a Computer Science student passionate about building web applications and learning modern development technologies. I enjoy working with backend and frontend technologies and continuously improving my programming skills. I'm currently looking for opportunities to gain practical experience and grow as a developer."
 
 function SectionHeading({ eyebrow, title, description, centered = false }) {
   return (
@@ -72,13 +78,11 @@ function Hero() {
   return (
     <section className="hero section-shell" id="home" aria-labelledby="hero-title">
       <div className="hero-copy">
-        <div className="availability"><span /> BSCS student <span className="availability-divider">·</span> City College of Angeles</div>
+        <div className="availability"><span /> BS Computer Science Student <span className="availability-divider">·</span> Aspiring Web Developer</div>
         <p className="hero-kicker">Hello, I&apos;m</p>
         <h1 id="hero-title">Yves D.<br /><span>Torres.</span></h1>
-        <p className="hero-role">Aspiring Software Developer</p>
-        <p className="hero-description">
-          I&apos;m a computer science student who enjoys turning ideas into practical software and learning something new along the way.
-        </p>
+        <p className="hero-role">BS Computer Science Student | Aspiring Web Developer</p>
+        <p className="hero-description">{heroIntroduction}</p>
         <div className="hero-actions">
           <a className="button button-primary" href="#projects">
             View Projects <Icon name="arrow-up-right" />
@@ -111,7 +115,7 @@ function About() {
     <section className="about section-shell section-space" id="about">
       <div className="about-intro">
         <SectionHeading eyebrow="A bit about me" title="Learning by making." />
-        <p>{introduction}</p>
+        {introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         <a className="text-link" href="#education">A little more about my journey <Icon name="arrow-right" /></a>
       </div>
       <div className="about-note">
@@ -142,7 +146,16 @@ function Skills() {
             </div>
             <h3>{group.title}</h3>
             <ul>
-              {group.skills.map((skill) => <li key={skill}>{skill}</li>)}
+              {group.skills.map((skill) => (
+                typeof skill === 'string'
+                  ? <li key={skill}>{skill}</li>
+                  : (
+                    <li className="skill-detail" key={skill.name}>
+                      <strong>{skill.name}</strong>
+                      <span>{skill.description}</span>
+                    </li>
+                  )
+              ))}
             </ul>
           </article>
         ))}
@@ -411,11 +424,30 @@ function Education() {
         <div className="education-icon" aria-hidden="true"><Icon name="graduation" /></div>
         <div>
           <span className="education-label">CURRENTLY STUDYING</span>
-          <h3>City College of Angeles</h3>
-          <p>Bachelor of Science in Computer Science</p>
+          <h3>Bachelor of Science in Computer Science</h3>
+          <p>City College of Angeles</p>
         </div>
         <span className="education-location"><Icon name="map-pin" /> Angeles, Philippines</span>
       </article>
+    </section>
+  )
+}
+
+function Resume() {
+  const resumePath = `${import.meta.env.BASE_URL}Yves-Torres-Resume.pdf`
+
+  return (
+    <section className="resume-section section-shell section-space" id="resume">
+      <div className="resume-card">
+        <div className="resume-copy">
+          <span className="eyebrow">Resume</span>
+          <h2>Interested in my experience and skills?</h2>
+          <p>Download a PDF copy of my resume for a detailed overview of my education and technical background.</p>
+        </div>
+        <a className="button button-primary" href={resumePath} download>
+          Download Resume <Icon name="arrow-down" />
+        </a>
+      </div>
     </section>
   )
 }
@@ -478,6 +510,7 @@ function App() {
         <Skills />
         <Projects />
         <Education />
+        <Resume />
         <Contact />
       </main>
       <Footer />

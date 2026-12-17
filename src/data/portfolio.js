@@ -10,7 +10,6 @@ import historyScreenshot from '../assets/projects/param-equipment/History.jpg'
 
 export const profileLinks = {
   github: 'https://github.com/yvest1611',
-  linkedin: '',
   email: 'yvest1611@gmail.com',
 }
 
@@ -21,24 +20,37 @@ export const socialLinks = [
 
 export const skillGroups = [
   {
-    title: 'Programming',
+    title: 'Web Development',
     icon: 'code',
-    skills: ['JavaScript', 'PHP', 'HTML', 'CSS'],
+    skills: ['PHP', 'Laravel', 'JavaScript', 'React', 'HTML', 'CSS'],
   },
   {
-    title: 'Frameworks & tools',
-    icon: 'layers',
-    skills: ['React.js', 'Laravel', 'Vite', 'Git', 'GitHub', 'Visual Studio Code'],
-  },
-  {
-    title: 'Database',
+    title: 'Database Management',
     icon: 'database',
     skills: ['MySQL', 'PostgreSQL'],
   },
   {
-    title: 'Other skills',
+    title: 'Additional Technical Knowledge',
     icon: 'wrench',
-    skills: ['Computer Hardware', 'Troubleshooting', 'Software Development'],
+    skills: [
+      {
+        name: 'Microsoft Excel',
+        description: 'Basic knowledge of data cleaning, organizing, and spreadsheet analysis.',
+      },
+      {
+        name: 'Power BI',
+        description: 'Basic knowledge of data visualization, dashboards, and reporting.',
+      },
+      {
+        name: 'Python',
+        description: 'Basic knowledge of data cleaning and basic data analysis.',
+      },
+    ],
+  },
+  {
+    title: 'Development Tools',
+    icon: 'layers',
+    skills: ['Git', 'GitHub', 'Visual Studio Code'],
   },
 ]
 
