@@ -86,7 +86,7 @@ export default function ContactForm() {
         templateId,
         {
           from_name: values.name.trim(),
-          from_email: values.email.trim(),
+          reply_to: values.email.trim(),
           subject: values.subject.trim(),
           message: values.message.trim(),
         },

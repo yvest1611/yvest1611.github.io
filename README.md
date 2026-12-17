@@ -96,7 +96,11 @@ Replace `public/Yves-Torres-Resume.pdf` with your own resume PDF.
 The contact form uses the official EmailJS browser SDK. It will not claim to send messages until the EmailJS credentials are configured.
 
 1. Create a free EmailJS account and add an email service.
-2. Create an email template containing these variables: `{{from_name}}`, `{{from_email}}`, `{{subject}}`, and `{{message}}`.
+2. Configure the email template with these exact settings:
+   - **From Name:** `{{from_name}}`
+   - **Reply To:** `{{reply_to}}`
+   - **To Email:** `yvest1611@gmail.com`
+   - Template variables: `{{from_name}}`, `{{reply_to}}`, `{{subject}}`, and `{{message}}`
 3. Copy `.env.example` to `.env.local` and add the service ID, template ID, and public key.
 
 For a local preview:
